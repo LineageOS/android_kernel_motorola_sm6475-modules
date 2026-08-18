@@ -1232,7 +1232,7 @@ static int dsi_panel_send_param_cmd(struct dsi_panel *panel,
 	{
 		DSI_INFO("(mode=%d): requested value=%d is same. Do nothing\n",
 			param_info->param_idx, param_info->value);
-		rc = 0;
+		rc = 1; /* Return 1 to indicate no change was made */
 	} else {
 		DSI_DEBUG("%s: requested: old=%d new=%d.\n", __func__,
 			panel_param->value, param_info->value);
@@ -1501,7 +1501,7 @@ static int dsi_panel_set_hbm(struct dsi_panel *panel,
 	rc = dsi_panel_send_param_cmd(panel, param_info);
 	if (rc < 0) {
 		DSI_ERR("%s: failed to send param cmds. ret=%d\n", __func__, rc);
-	} else {
+	} else if (rc == 0) {
 		bl_lvl = HBM_BRIGHTNESS(param_info->value);
 		mutex_lock(&panel->panel_lock);
 		if (!panel->panel_trueaod_state) /* only send bl in video mode, panel_trueaod_state default false */

@@ -14,6 +14,7 @@ def define_waipio():
         ],
         config_options = [
             "CONFIG_DEBUG_FS",
+            "CONFIG_DRM_DYNAMIC_REFRESH_RATE",
             "CONFIG_DRM_MSM_DP",
             "CONFIG_DRM_MSM_DP_MST",
             "CONFIG_DRM_MSM_DSI",
